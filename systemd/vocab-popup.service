@@ -1,0 +1,14 @@
+[Unit]
+Description=Vocab Popup - Flashcard notifications for learning vocabulary
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/vocab-popup --file %h/.local/share/vocab-popup/tu_vung.txt --interval 300
+Restart=on-failure
+RestartSec=10
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin"
+
+[Install]
+WantedBy=graphical-session.target
