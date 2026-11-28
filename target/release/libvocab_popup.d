@@ -1,0 +1,1 @@
+/KINGSTON/Github/AI_Agent/projects/0001-vocab-popup/target/release/libvocab_popup.rlib: /KINGSTON/Github/AI_Agent/projects/0001-vocab-popup/src/cli.rs /KINGSTON/Github/AI_Agent/projects/0001-vocab-popup/src/lib.rs /KINGSTON/Github/AI_Agent/projects/0001-vocab-popup/src/notifier.rs /KINGSTON/Github/AI_Agent/projects/0001-vocab-popup/src/vocab.rs

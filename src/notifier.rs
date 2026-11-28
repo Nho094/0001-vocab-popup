@@ -1,6 +1,6 @@
-use std::process::Command;
-use std::fmt;
 use crate::vocab::Word;
+use std::fmt;
+use std::process::Command;
 
 /// Đại diện cho lỗi khi thực thi gửi thông báo
 #[derive(Debug)]
@@ -233,11 +233,11 @@ mod tests {
     fn test_mock_notifier_flow() {
         let mock = MockNotifier::new();
         let word = Word::new("さく", "to bloom: nở hoa", "sakɯ");
-        
+
         let result = mock.notify_word(&word);
         assert!(result.is_ok());
         assert_eq!(mock.count(), 1);
-        
+
         let (title, body) = mock.last_notification().unwrap();
         assert_eq!(title, "さく");
         assert_eq!(body, "to bloom: nở hoa\n/[sakɯ]/");
@@ -248,7 +248,7 @@ mod tests {
         let mock = MockNotifier::new();
         mock.set_should_fail(true);
         let word = Word::new("fail", "thất bại", "feɪl");
-        
+
         let result = mock.notify_word(&word);
         assert!(result.is_err());
         assert_eq!(mock.count(), 0);
@@ -258,9 +258,12 @@ mod tests {
     fn test_real_notifier_nonexistent_command_no_panic() {
         let notifier = RealNotifier::with_command("non_existent_command_12345");
         let word = Word::new("test", "thử nghiệm", "test");
-        
+
         let result = notifier.notify_word(&word);
-        assert!(result.is_err(), "Gọi command không tồn tại phải trả về Err chứ không được panic");
+        assert!(
+            result.is_err(),
+            "Gọi command không tồn tại phải trả về Err chứ không được panic"
+        );
         match result.unwrap_err() {
             NotificationError::ExecutionFailed(_) => {}
             other => panic!("Kỳ vọng ExecutionFailed, nhận được {:?}", other),

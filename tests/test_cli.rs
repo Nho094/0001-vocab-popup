@@ -1,14 +1,16 @@
 use std::path::PathBuf;
 use std::time::Duration;
-use vocab_popup::cli::{help_message, parse_args, CliError, Config};
+use vocab_popup::cli::{CliError, Config, help_message, parse_args};
 use vocab_popup::notifier::MockNotifier;
 use vocab_popup::vocab::Word;
-use vocab_popup::{run_app, run_burst, MockSleeper, TerminalNotifier, VocabCycle};
+use vocab_popup::{MockSleeper, TerminalNotifier, VocabCycle, run_app, run_burst};
 
 #[test]
 fn test_cli_defaults() {
     let empty_args: Vec<String> = vec![];
-    let config = parse_args(empty_args).expect("Phải parse thành công").unwrap();
+    let config = parse_args(empty_args)
+        .expect("Phải parse thành công")
+        .unwrap();
 
     assert_eq!(config.file, PathBuf::from("vocab/tu_vung.txt"));
     assert_eq!(config.interval, 300);
@@ -34,10 +36,14 @@ fn test_cli_help_flag() {
 #[test]
 fn test_cli_all_arguments_space_separated() {
     let args = vec![
-        "--file", "my_vocab.tsv",
-        "--interval", "60",
-        "--burst", "5",
-        "--burst-gap", "2",
+        "--file",
+        "my_vocab.tsv",
+        "--interval",
+        "60",
+        "--burst",
+        "5",
+        "--burst-gap",
+        "2",
         "--once",
         "--dry-run",
     ];
@@ -191,5 +197,8 @@ fn test_run_app_nonexistent_file_returns_error() {
     };
 
     let result = run_app(&config, &mock_notifier, &mock_sleeper, 1234);
-    assert!(result.is_err(), "File không tồn tại phải trả về Result::Err an toàn");
+    assert!(
+        result.is_err(),
+        "File không tồn tại phải trả về Result::Err an toàn"
+    );
 }

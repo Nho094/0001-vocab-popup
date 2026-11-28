@@ -36,7 +36,11 @@ impl Default for Config {
 #[derive(Debug, PartialEq, Eq)]
 pub enum CliError {
     MissingArgument(String),
-    InvalidArgument { flag: String, value: String, reason: String },
+    InvalidArgument {
+        flag: String,
+        value: String,
+        reason: String,
+    },
     UnknownOption(String),
 }
 
@@ -44,7 +48,11 @@ impl fmt::Display for CliError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::MissingArgument(flag) => write!(f, "Missing argument for option '{flag}'"),
-            Self::InvalidArgument { flag, value, reason } => {
+            Self::InvalidArgument {
+                flag,
+                value,
+                reason,
+            } => {
                 write!(f, "Invalid value '{value}' for option '{flag}': {reason}")
             }
             Self::UnknownOption(opt) => write!(f, "Unknown option '{opt}'"),
@@ -251,12 +259,16 @@ mod tests {
     #[test]
     fn test_parse_flags() {
         let args = vec![
-            "--file", "custom.tsv",
+            "--file",
+            "custom.tsv",
             "--once",
             "--dry-run",
-            "--interval", "60",
-            "--burst", "3",
-            "--burst-gap", "2",
+            "--interval",
+            "60",
+            "--burst",
+            "3",
+            "--burst-gap",
+            "2",
         ];
         let cfg = parse_args(args).unwrap().unwrap();
         assert_eq!(cfg.file, PathBuf::from("custom.tsv"));
@@ -288,7 +300,10 @@ mod tests {
         assert_eq!(res, Err(CliError::MissingArgument("--file".to_string())));
 
         let res = parse_args(vec!["--interval"]);
-        assert_eq!(res, Err(CliError::MissingArgument("--interval".to_string())));
+        assert_eq!(
+            res,
+            Err(CliError::MissingArgument("--interval".to_string()))
+        );
     }
 
     #[test]

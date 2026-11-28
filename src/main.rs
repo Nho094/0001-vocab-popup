@@ -1,7 +1,7 @@
 use std::process::exit;
 use vocab_popup::cli::{help_message, parse_from_env};
 use vocab_popup::notifier::RealNotifier;
-use vocab_popup::{generate_random_seed, run_app, RealSleeper, TerminalNotifier};
+use vocab_popup::{RealSleeper, TerminalNotifier, generate_random_seed, run_app};
 
 fn main() {
     let config = match parse_from_env() {

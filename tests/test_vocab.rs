@@ -1,5 +1,5 @@
-use vocab_popup::vocab::{load_tsv_file, parse_tsv, shuffle_words, Word, VocabCycle, XorShift64};
 use std::collections::HashSet;
+use vocab_popup::vocab::{VocabCycle, Word, XorShift64, load_tsv_file, parse_tsv, shuffle_words};
 
 #[test]
 fn test_load_real_tsv_file() {
@@ -9,14 +9,23 @@ fn test_load_real_tsv_file() {
 
     // tu_vung.txt có 100 dòng gồm 1 header và 99 dòng từ vựng
     assert_eq!(words.len(), 99, "Số lượng từ phân tích được phải chính xác");
-    assert!(warnings.is_empty(), "File tu_vung.txt chuẩn không được có cảnh báo thiếu cột");
+    assert!(
+        warnings.is_empty(),
+        "File tu_vung.txt chuẩn không được có cảnh báo thiếu cột"
+    );
 
     // Kiểm tra ký tự Unicode tiếng Nhật và tiếng Việt và IPA
-    let ai = words.iter().find(|w| w.word == "あい").expect("Tìm thấy あい");
+    let ai = words
+        .iter()
+        .find(|w| w.word == "あい")
+        .expect("Tìm thấy あい");
     assert_eq!(ai.meaning, "love");
     assert_eq!(ai.ipa, "ai");
 
-    let saku = words.iter().find(|w| w.word == "さく").expect("Tìm thấy さく");
+    let saku = words
+        .iter()
+        .find(|w| w.word == "さく")
+        .expect("Tìm thấy さく");
     assert_eq!(saku.meaning, "to bloom: nở hoa");
     assert_eq!(saku.ipa, "sakɯ");
 }

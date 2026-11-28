@@ -1,5 +1,5 @@
 use vocab_popup::notifier::{
-    format_word_notification, MockNotifier, NotificationError, Notifier, RealNotifier,
+    MockNotifier, NotificationError, Notifier, RealNotifier, format_word_notification,
 };
 use vocab_popup::vocab::Word;
 
@@ -48,7 +48,10 @@ fn test_mock_notifier_records_history() {
     assert_eq!(history.len(), 3);
     assert_eq!(history[0], ("one".to_string(), "một\n/[wʌn]/".to_string()));
     assert_eq!(history[1], ("two".to_string(), "hai\n/[tuː]/".to_string()));
-    assert_eq!(history[2], ("three".to_string(), "ba\n/[θriː]/".to_string()));
+    assert_eq!(
+        history[2],
+        ("three".to_string(), "ba\n/[θriː]/".to_string())
+    );
 
     notifier.clear();
     assert_eq!(notifier.count(), 0);
@@ -72,12 +75,18 @@ fn test_real_notifier_safe_execution_not_found() {
     let notifier = RealNotifier::with_command("this_command_definitely_does_not_exist_xyz123");
     let res = notifier.notify("Title", "Body");
 
-    assert!(res.is_err(), "Lệnh không tồn tại phải trả về Result::Err an toàn");
+    assert!(
+        res.is_err(),
+        "Lệnh không tồn tại phải trả về Result::Err an toàn"
+    );
     match res.unwrap_err() {
         NotificationError::ExecutionFailed(io_err) => {
             assert_eq!(io_err.kind(), std::io::ErrorKind::NotFound);
         }
-        err => panic!("Kỳ vọng ExecutionFailed(NotFound), nhưng nhận được {:?}", err),
+        err => panic!(
+            "Kỳ vọng ExecutionFailed(NotFound), nhưng nhận được {:?}",
+            err
+        ),
     }
 }
 
@@ -86,7 +95,10 @@ fn test_real_notifier_safe_execution_exit_code_failure() {
     let fail_notifier = RealNotifier::with_command("false");
     let res = fail_notifier.notify("Test", "Failing");
 
-    assert!(res.is_err(), "Lệnh 'false' thất bại phải trả về Result::Err an toàn");
+    assert!(
+        res.is_err(),
+        "Lệnh 'false' thất bại phải trả về Result::Err an toàn"
+    );
     match res.unwrap_err() {
         NotificationError::CommandFailed { code, .. } => {
             assert_eq!(code, Some(1));
@@ -104,5 +116,8 @@ fn test_real_notifier_successful_command_execution() {
 
     let word = Word::new("success", "thành công", "səkˈsɛs");
     let res = notifier.notify_word(&word);
-    assert!(res.is_ok(), "Lệnh 'true' phải thực thi thành công mà không có lỗi");
+    assert!(
+        res.is_ok(),
+        "Lệnh 'true' phải thực thi thành công mà không có lỗi"
+    );
 }

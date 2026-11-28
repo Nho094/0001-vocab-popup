@@ -7,8 +7,8 @@ use std::thread::sleep;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 pub use crate::cli::Config;
-pub use crate::notifier::{format_word_notification, Notifier, RealNotifier};
-pub use crate::vocab::{load_tsv_file, shuffle_words, parse_tsv, VocabCycle, Word, XorShift64};
+pub use crate::notifier::{Notifier, RealNotifier, format_word_notification};
+pub use crate::vocab::{VocabCycle, Word, XorShift64, load_tsv_file, parse_tsv, shuffle_words};
 
 /// Trait đại diện cho bộ điều khiển độ trễ (ngủ), giúp dễ dàng mock khi kiểm thử
 pub trait Sleeper {
@@ -125,7 +125,11 @@ pub fn run_app<N: Notifier, S: Sleeper>(
     }
 
     if words.is_empty() {
-        return Err(format!("File từ vựng '{}' không chứa từ nào hợp lệ.", config.file.display()).into());
+        return Err(format!(
+            "File từ vựng '{}' không chứa từ nào hợp lệ.",
+            config.file.display()
+        )
+        .into());
     }
 
     let mut cycle = VocabCycle::new(words, seed);

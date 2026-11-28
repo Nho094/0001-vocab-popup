@@ -11,7 +11,11 @@ pub struct Word {
 }
 
 impl Word {
-    pub fn new(word: impl Into<String>, meaning: impl Into<String>, ipa: impl Into<String>) -> Self {
+    pub fn new(
+        word: impl Into<String>,
+        meaning: impl Into<String>,
+        ipa: impl Into<String>,
+    ) -> Self {
         Self {
             word: word.into(),
             meaning: meaning.into(),
@@ -190,14 +194,13 @@ impl VocabCycle {
         shuffle_words(&mut self.current_deck, &mut self.rng);
 
         // Kiểm tra điều kiện giáp ranh: Nếu có hơn 1 phần tử và phần tử đầu tiên của lượt mới trùng với từ cuối cùng của lượt trước
-        if self.current_deck.len() > 1 {
-            if let Some(ref last) = self.last_word {
-                if &self.current_deck[0] == last {
-                    // Chọn một vị trí ngẫu nhiên từ 1..len để hoán đổi
-                    let swap_idx = 1 + self.rng.next_bounded(self.current_deck.len() - 1);
-                    self.current_deck.swap(0, swap_idx);
-                }
-            }
+        if self.current_deck.len() > 1
+            && let Some(ref last) = self.last_word
+            && &self.current_deck[0] == last
+        {
+            // Chọn một vị trí ngẫu nhiên từ 1..len để hoán đổi
+            let swap_idx = 1 + self.rng.next_bounded(self.current_deck.len() - 1);
+            self.current_deck.swap(0, swap_idx);
         }
 
         self.cursor = 0;
