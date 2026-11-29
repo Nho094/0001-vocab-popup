@@ -27,14 +27,51 @@
 
 ---
 
-## Yêu cầu hệ thống
+## Cài đặt Mako trên các bản phân phối Linux
 
-- **Hệ điều hành:** Linux (mọi bản phân phối: Ubuntu/Debian, Fedora, Arch Linux, v.v.).
-- **Rust & Cargo:** Phiên bản Rust hỗ trợ edition 2024 (cài đặt dễ dàng qua [rustup.rs](https://rustup.rs/)).
-- **Tiện ích gửi thông báo:** `notify-send` (thường nằm trong gói `libnotify` hoặc `libnotify-bin`).
-  - Trên Ubuntu/Debian: `sudo apt install libnotify-bin`
-  - Trên Arch Linux: `sudo pacman -S libnotify`
-  - Trên Fedora: `sudo dnf install libnotify`
+- **Gentoo Linux:** Sử dụng Portage để cài đặt:
+  ```bash
+  sudo emerge --ask gui-apps/mako
+  ```
+
+- **Arch Linux:** Sử dụng Pacman:
+  ```bash
+  sudo pacman -S mako
+  ```
+
+- **Fedora Linux:** Sử dụng DNF:
+  ```bash
+  sudo dnf install mako
+  ```
+
+- **Ubuntu/Debian:** Sử dụng APT:
+  ```bash
+  sudo apt update
+  sudo apt install mako
+  ```
+
+**Lưu ý:** Mako là notification daemon dành cho Wayland, có nhiệm vụ tiếp nhận và hiển thị thông báo trên màn hình. Để gửi thông báo bằng lệnh `notify-send`, cần cài thêm tiện ích `libnotify`:
+
+- **Gentoo Linux:**
+  ```bash
+  sudo emerge --ask x11-libs/libnotify
+  ```
+
+- **Arch Linux:**
+  ```bash
+  sudo pacman -S libnotify
+  ```
+
+- **Fedora Linux:**
+  ```bash
+  sudo dnf install libnotify
+  ```
+
+- **Ubuntu/Debian:**
+  ```bash
+  sudo apt install libnotify-bin
+  ```
+
 
 ---
 
