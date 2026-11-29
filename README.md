@@ -216,10 +216,10 @@ systemctl --user edit vocab-popup.service
 Hoặc chỉnh sửa trực tiếp file:
 `~/.config/systemd/user/vocab-popup.service`
 
-Ví dụ thay đổi chu kỳ sang 10 phút (600s) và phát mỗi đợt 2 từ:
+Ví dụ thay đổi chu kỳ sang 25 giây (25s) và phát mỗi đợt 2 từ:
 ```ini
 [Service]
-ExecStart=%h/.local/bin/vocab-popup --file %h/.local/share/vocab-popup/tu_vung.txt --interval 600 --burst 2 --burst-gap 4
+ExecStart=%h/.local/bin/vocab-popup --file %h/.local/share/vocab-popup/tu_vung.txt --interval 25 --burst 2 --burst-gap 5
 ```
 
 Sau khi sửa xong, nạp lại cấu hình và khởi động lại dịch vụ:
